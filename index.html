@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CMMC Atlas — NIST 800-171 × Microsoft 365 Self-Assessment</title>
+<meta name="description" content="Map all 110 NIST SP 800-171 controls to Microsoft 365 / Azure implementations and track your SPRS score.">
+<link rel="stylesheet" href="css/styles.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧭</text></svg>">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark">🧭</span>
+    <div>
+      <h1>CMMC&nbsp;ATLAS</h1>
+      <p class="tagline">NIST SP 800-171 → Microsoft 365 &amp; Azure implementation map + SPRS calculator</p>
+    </div>
+  </div>
+  <div class="topbar-actions">
+    <span id="demoBadge" class="demo-badge hidden">DEMO DATA</span>
+    <button id="btnExport" class="btn" title="Download assessment as JSON">Export JSON</button>
+    <button id="btnImport" class="btn" title="Load a previously exported assessment">Import</button>
+    <button id="btnPoam" class="btn" title="Download POA&M-style CSV of unmet controls">POA&amp;M CSV</button>
+    <button id="btnReset" class="btn btn-danger" title="Clear all statuses and notes">Reset</button>
+    <input type="file" id="importFile" accept=".json" class="hidden">
+  </div>
+</header>
+
+<main>
+  <section class="score-panel">
+    <div class="score-block">
+      <div class="score-label">SPRS SCORE</div>
+      <div id="scoreValue" class="score-value">–</div>
+      <div class="score-range">range −203 to 110 · DoD Assessment Methodology v1.2.1</div>
+      <div class="gauge"><div id="gaugeFill" class="gauge-fill"></div><div class="gauge-zero" title="0"></div></div>
+    </div>
+    <div class="stats-block">
+      <div class="stat"><span id="stImpl" class="stat-num ok">0</span><span class="stat-label">Implemented</span></div>
+      <div class="stat"><span id="stPartial" class="stat-num warn">0</span><span class="stat-label">Partial</span></div>
+      <div class="stat"><span id="stNot" class="stat-num bad">0</span><span class="stat-label">Not implemented</span></div>
+      <div class="stat"><span id="stNa" class="stat-num dim">0</span><span class="stat-label">Not assessed</span></div>
+      <div class="stat"><span id="stDeduct" class="stat-num bad">0</span><span class="stat-label">Points deducted</span></div>
+    </div>
+    <div id="sspWarning" class="ssp-warning hidden">⚠ <strong>3.12.4 System Security Plan is not implemented.</strong> Without an SSP a DoD assessment cannot be conducted — this score is provisional.</div>
+  </section>
+
+  <section class="family-grid" id="familyGrid"></section>
+
+  <section class="controls-section">
+    <div class="filter-bar">
+      <input type="search" id="fSearch" placeholder="Search controls… (e.g. MFA, BitLocker, 3.5.3)">
+      <select id="fFamily"><option value="">All families</option></select>
+      <select id="fWeight">
+        <option value="">All weights</option>
+        <option value="5">5 points</option>
+        <option value="3">3 points</option>
+        <option value="1">1 point</option>
+      </select>
+      <select id="fStatus">
+        <option value="">All statuses</option>
+        <option value="implemented">Implemented</option>
+        <option value="partial">Partially implemented</option>
+        <option value="not-implemented">Not implemented</option>
+        <option value="not-assessed">Not assessed</option>
+      </select>
+      <select id="fProduct"><option value="">All products</option></select>
+      <span id="filterCount" class="filter-count"></span>
+    </div>
+    <div id="controlList" class="control-list"></div>
+  </section>
+</main>
+
+<footer>
+  <p><strong>CMMC Atlas</strong> is an unofficial study &amp; self-assessment aid. It is not affiliated with the DoD, NIST, the Cyber AB, or Microsoft, and it is not compliance advice — verify everything against
+  <a href="https://csrc.nist.gov/pubs/sp/800/171/r2/upd1/final" target="_blank" rel="noopener">NIST SP 800-171 Rev 2</a> and the
+  <a href="https://www.acq.osd.mil/asda/dpc/cp/cyber/safeguarding.html" target="_blank" rel="noopener">DoD Assessment Methodology</a>.
+  Assessment data lives only in your browser's localStorage.</p>
+</footer>
+
+<div id="modalBackdrop" class="modal-backdrop hidden">
+  <div class="modal" role="dialog" aria-modal="true">
+    <button id="modalClose" class="modal-close" aria-label="Close">✕</button>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
